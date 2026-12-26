@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client-Side Metadata Stripper</title>
+
+  <!-- Styles live in style.css -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Logic lives in script.js. "defer" waits until the HTML is fully loaded before running it. -->
+  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+
+    <!-- 1. Page heading -->
+    <header class="page-header">
+      <h1>Metadata Stripper</h1>
+      <p>Photos can hide details such as GPS location, camera model and timestamps. 
+        Upload a JPEG or PNG to see what's inside and download a clean copy. Your image never leaves this browser.</p>
+    </header>
+
+    <!-- 2. Upload area (drag and drop, or click to choose a file) -->
+    <section class="upload-section">
+      <label class="drop-zone" id="drop-zone" for="file-input">
+        <input type="file" id="file-input" accept="image/jpeg, image/png">
+        <span class="drop-zone-title">Drop an image here, or click to choose a file</span>
+        <span class="drop-zone-hint">JPEG or PNG only</span>
+      </label>
+
+      <!-- Status and error messages appear here -->
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 3. Results (hidden until an image has been processed) -->
+    <section class="results" id="results" hidden>
+
+      <!-- Preview and basic info: original and clean side by side -->
+      <div class="comparison">
+
+        <article class="card">
+          <h2>Original</h2>
+          <img class="preview" id="original-preview" alt="Preview of the original image">
+          <dl class="info-list">
+            <dt>Format</dt>
+            <dd id="original-format"></dd>
+            <dt>Dimensions</dt>
+            <dd id="original-dimensions"></dd>
+            <dt>File size</dt>
+            <dd id="original-size"></dd>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h2>Clean copy</h2>
+          <img class="preview" id="clean-preview" alt="Preview of the clean image">
+          <dl class="info-list">
+            <dt>Format</dt>
+            <dd id="clean-format"></dd>
+            <dt>Dimensions</dt>
+            <dd id="clean-dimensions"></dd>
+            <dt>File size</dt>
+            <dd id="clean-size"></dd>
+          </dl>
+        </article>
+
+      </div>
+
+      <!-- Before/after file size comparison and download -->
+      <section class="card">
+        <h2>File size</h2>
+        <dl class="info-list">
+          <dt>Before</dt>
+          <dd id="size-before"></dd>
+          <dt>After</dt>
+          <dd id="size-after"></dd>
+          <dt>Change</dt>
+          <dd id="size-change"></dd>
+        </dl>
+
+        <div class="button-row">
+          <a class="button" id="download-button">Download clean image</a>
+          <button class="button button-secondary" id="reset-button" type="button">Start over</button>
+        </div>
+      </section>
+
+      <!-- Extracted EXIF metadata -->
+      <section class="card">
+        <h2>Hidden data found in the original</h2>
+        <p id="metadata-summary"></p>
+
+        <table class="metadata-table" id="metadata-table">
+          <thead>
+            <tr>
+              <th scope="col">Field</th>
+              <th scope="col">Value</th>
+            </tr>
+          </thead>
+          <tbody id="metadata-body">
+            <!-- Rows are added by script.js -->
+          </tbody>
+        </table>
+      </section>
+
+    </section>
+  </main>
+</body>
+</html>
